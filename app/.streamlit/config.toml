@@ -1,0 +1,13 @@
+[theme]
+base = "dark"
+primaryColor = "#F08838"
+backgroundColor = "#14314F"
+secondaryBackgroundColor = "#1C3E63"
+textColor = "#FFFFFF"
+
+[server]
+headless = true
+address = "localhost"   # solo da questo computer; togli la riga per mostrarla in rete locale
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,21 @@
+{
+  "model_id": "qwen/qwen3-embedding-8b",
+  "query_prefix": "",
+  "passage_prefix": "",
+  "dim": 4096,
+  "fields": [
+    "activity",
+    "industries",
+    "target",
+    "business_model",
+    "stack"
+  ],
+  "field_labels_ui": {
+    "activity": "Cosa fa l'azienda",
+    "industries": "Settori che serve",
+    "target": "Tipo di clienti",
+    "business_model": "Modello di business",
+    "stack": "Tecnologie usate"
+  },
+  "backend": "openrouter"
+}

@@ -1,0 +1,21 @@
+# secrets
+.env
+!.env.example
+
+# licensed company data and artifacts built from it
+*.xlsx
+*.csv
+*.parquet
+*.npz
+*.sig
+llm_cache.json
+qdrant_db/
+demo_data/
+
+# python
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.log
+.DS_Store
