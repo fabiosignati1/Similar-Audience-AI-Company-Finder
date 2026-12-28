@@ -1,0 +1,42 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  app:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r app/requirements.txt pytest
+      - run: python app/make_demo_data.py
+      - run: pytest tests -v -s
+
+  windows-launcher:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Start the app with the launcher and wait for it to answer
+        shell: pwsh
+        run: |
+          Start-Process cmd -ArgumentList '/c', 'app\avvia_appWindows.bat > launcher.log 2>&1'
+          foreach ($i in 1..120) {
+            Start-Sleep -Seconds 10
+            try {
+              $r = Invoke-WebRequest http://localhost:8501/_stcore/health -UseBasicParsing
+              if ($r.StatusCode -eq 200) { Write-Host "App is up: $($r.Content)"; Get-Content launcher.log -Tail 8; exit 0 }
+            } catch {}
+          }
+          Get-Content launcher.log -Tail 60
+          exit 1
